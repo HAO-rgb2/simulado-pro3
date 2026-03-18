@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulado Pro DFF</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="inicio" class="tela ativa">
+  <h1>🎓 Simulado Pro DFF</h1>
+  <p>Simulado completo estilo ENEM</p>
+
+  <h3>Escolha suas áreas:</h3>
+  <div class="interesses">
+    <label><input type="checkbox" value="Tecnologia"> Tecnologia</label>
+    <label><input type="checkbox" value="Saúde"> Saúde</label>
+    <label><input type="checkbox" value="Humanas"> Humanas</label>
+    <label><input type="checkbox" value="Exatas"> Exatas</label>
+    <label><input type="checkbox" value="Artes"> Artes</label>
+  </div>
+
+  <button onclick="iniciarProva()">Iniciar</button>
+</div>
+
+<div id="provaTela" class="tela">
+  <h2>📘 Prova</h2>
+  <div id="prova"></div>
+
+  <h2>✍️ Redação</h2>
+  <p id="tema"></p>
+  <textarea id="redacao"></textarea>
+
+  <button onclick="finalizarTudo()">Finalizar</button>
+</div>
+
+<div id="resultadoTela" class="tela">
+  <h2>📊 Resultado</h2>
+  <div id="resultado"></div>
+  <button onclick="voltarInicio()">Refazer</button>
+</div>
+
+<script src="script.js"></script>
+<div class="interesses card"></div>
+<div id="prova" class="card"></div>
+<div id="resultado" class="card"></div>
+</body>
+</html>
