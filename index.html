@@ -3,46 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <title>Simulado Pro DFF</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div id="inicio" class="tela ativa">
-  <h1>🎓 Simulado Pro DFF</h1>
-  <p>Simulado completo estilo ENEM</p>
+<div class="app">
 
-  <h3>Escolha suas áreas:</h3>
-  <div class="interesses">
-    <label><input type="checkbox" value="Tecnologia"> Tecnologia</label>
-    <label><input type="checkbox" value="Saúde"> Saúde</label>
-    <label><input type="checkbox" value="Humanas"> Humanas</label>
-    <label><input type="checkbox" value="Exatas"> Exatas</label>
-    <label><input type="checkbox" value="Artes"> Artes</label>
+  <!-- INÍCIO -->
+  <div id="inicio" class="tela ativa">
+    <h1>🎓 Simulado Pro DVF</h1>
+
+    <p>Escolha suas áreas:</p>
+    <div class="interesses">
+      <label><input type="checkbox" value="Tecnologia"> Tecnologia</label>
+      <label><input type="checkbox" value="Saúde"> Saúde</label>
+      <label><input type="checkbox" value="Humanas"> Humanas</label>
+      <label><input type="checkbox" value="Exatas"> Exatas</label>
+    </div>
+
+    <button onclick="iniciarProva()">Iniciar Simulado</button>
   </div>
 
-  <button onclick="iniciarProva()">Iniciar</button>
-</div>
+  <!-- PROVA -->
+  <div id="provaTela" class="tela">
+    <h2>📘 Prova</h2>
+    <div id="prova"></div>
 
-<div id="provaTela" class="tela">
-  <h2>📘 Prova</h2>
-  <div id="prova"></div>
+    <h2>✍️ Redação</h2>
+    <p id="tema"></p>
+    <textarea id="redacao" placeholder="Digite sua redação..."></textarea>
 
-  <h2>✍️ Redação</h2>
-  <p id="tema"></p>
-  <textarea id="redacao"></textarea>
+    <button onclick="finalizarTudo()">Finalizar</button>
+  </div>
 
-  <button onclick="finalizarTudo()">Finalizar</button>
-</div>
+  <!-- RESULTADO -->
+  <div id="resultadoTela" class="tela">
+    <h2>📊 Resultado</h2>
+    <div id="resultado"></div>
 
-<div id="resultadoTela" class="tela">
-  <h2>📊 Resultado</h2>
-  <div id="resultado"></div>
-  <button onclick="voltarInicio()">Refazer</button>
+    <button onclick="voltarInicio()">Refazer</button>
+  </div>
+
 </div>
 
 <script src="script.js"></script>
-<div class="interesses card"></div>
-<div id="prova" class="card"></div>
-<div id="resultado" class="card"></div>
 </body>
 </html>

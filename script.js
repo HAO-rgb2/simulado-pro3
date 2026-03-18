@@ -25,7 +25,6 @@ async function iniciarProva() {
 
   let todas = data.questions;
 
-  // GARANTIR 30 QUESTÕES
   while (todas.length < 30) {
     todas = todas.concat(todas);
   }
@@ -36,9 +35,11 @@ async function iniciarProva() {
   let html = "";
 
   questoesAtuais.forEach((q, i) => {
-    html += `<div class="questao">
-      <p><b>Questão ${i + 1} (Questão ${q.index} - ENEM 2020)</b></p>
-      <p>${q.title}</p>`;
+    html += `
+      <div class="questao">
+        <p><b>Questão ${i+1} (Questão ${q.index} - ENEM 2020)</b></p>
+        <p>${q.title}</p>
+    `;
 
     q.alternatives.forEach((alt, index) => {
       html += `
@@ -49,7 +50,7 @@ async function iniciarProva() {
       `;
     });
 
-    html += "</div>";
+    html += `</div>`;
   });
 
   document.getElementById("prova").innerHTML = html;
@@ -68,10 +69,10 @@ function corrigirRedacao(texto) {
   return nota;
 }
 
-function avaliarCurso(nota) {
-  if (nota >= 700) return "✅ Você tem nível para cursos concorridos!";
-  if (nota >= 500) return "⚠️ Pode passar em cursos medianos.";
-  return "❌ Ainda não atinge a nota necessária.";
+function avaliar(nota) {
+  if (nota >= 700) return "✅ Aprovado! Você tem nível alto!";
+  if (nota >= 500) return "⚠️ Na média, pode melhorar.";
+  return "❌ Não atingiu a nota necessária.";
 }
 
 function finalizarTudo() {
@@ -84,19 +85,17 @@ function finalizarTudo() {
 
   let notaProva = (acertos / 30) * 1000;
 
-  const texto = document.getElementById("redacao").value;
-  const notaRedacao = corrigirRedacao(texto);
+  let texto = document.getElementById("redacao").value;
+  let notaRedacao = corrigirRedacao(texto);
 
   let notaFinal = (notaProva + notaRedacao) / 2;
-
-  let status = avaliarCurso(notaFinal);
 
   document.getElementById("resultado").innerHTML = `
     <p><b>Acertos:</b> ${acertos}/30</p>
     <p><b>Nota Prova:</b> ${notaProva.toFixed(0)}</p>
     <p><b>Nota Redação:</b> ${notaRedacao}</p>
     <p><b>Nota Final:</b> ${notaFinal.toFixed(0)}</p>
-    <p><b>Resultado:</b> ${status}</p>
+    <p>${avaliar(notaFinal)}</p>
   `;
 
   trocarTela("resultadoTela");
